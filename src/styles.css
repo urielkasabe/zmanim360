@@ -1,0 +1,208 @@
+/* Zmanim 360 — tokens de diseño (azul profundo, marfil y dorado) */
+:root {
+  --z-bg: #f2eee5;
+  --z-shell: #fbfaf6;
+  --z-surface: #ffffff;
+  --z-surface-soft: #f5f1e8;
+  --z-ink: #102a38;
+  --z-muted: #5d6b74;
+  --z-line: #e2ddd2;
+  --z-navy: #123a50;
+  --z-navy-solid: #123a50;
+  --z-gold: #b8893a;
+  --z-gold-text: #8a6420;
+  --z-gold-soft: #f5ead2;
+  --z-gold-line: #dfc28c;
+  --z-success: #2a6d5b;
+  --z-danger: #b4432c;
+  --z-on-navy: #fffaf0;
+  --z-shadow: 0 24px 70px rgba(20, 40, 50, 0.13);
+  --z-hero: linear-gradient(125deg, #0d2d40, #174d62);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --tabbar-h: 64px;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', 'Noto Serif', serif;
+  --font-hebrew: 'Noto Serif Hebrew', 'Times New Roman', Georgia, serif;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --z-bg: #071926;
+  --z-shell: #0b2131;
+  --z-surface: #102a3b;
+  --z-surface-soft: #153447;
+  --z-ink: #f6f2e8;
+  --z-muted: #a8bbc6;
+  --z-line: #28485a;
+  --z-navy: #79bed6;
+  --z-navy-solid: #1b4d66;
+  --z-gold: #d4a85a;
+  --z-gold-text: #e7c880;
+  --z-gold-soft: #3b3324;
+  --z-gold-line: #6b5630;
+  --z-success: #83c5af;
+  --z-danger: #f08a73;
+  --z-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--z-bg);
+  color: var(--z-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* nunca permitir desplazamiento horizontal de la página */
+  overflow-x: clip;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--z-gold);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.he {
+  font-family: var(--font-hebrew);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flechas "anterior/siguiente" se reflejan en hebreo (derecha a izquierda) */
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Botones compartidos */
+.z-icon-button,
+.z-pill-button {
+  align-items: center;
+  background: var(--z-surface);
+  border: 1px solid var(--z-line);
+  border-radius: 12px;
+  color: var(--z-ink);
+  display: inline-flex;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.z-pill-button {
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.z-primary {
+  align-items: center;
+  background: var(--z-navy-solid);
+  border: 1px solid var(--z-navy-solid);
+  border-radius: 12px;
+  color: var(--z-on-navy);
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  font-weight: 500;
+}
+
+.z-primary:disabled {
+  opacity: 0.6;
+}
+
+.z-section-title {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 10px;
+}
+
+.z-section-title h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.z-section-title span {
+  color: var(--z-muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.z-card {
+  background: var(--z-surface);
+  border: 1px solid var(--z-line);
+  border-radius: 16px;
+}
+
+.z-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

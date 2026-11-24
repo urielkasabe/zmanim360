@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+dev-dist/
+*.log
+npm-debug.log*
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment and secrets (never commit)
+.env
+.env.*
+*.keystore
+*.jks
+keystore.properties
+
+# Android / iOS build artifacts (see also android/.gitignore and ios/.gitignore)
+*.apk
+*.aab

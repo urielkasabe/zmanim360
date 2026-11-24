@@ -1,0 +1,18 @@
+{
+  "appId": "com.zmanim.app",
+  "appName": "Zmanim 360",
+  "webDir": "dist",
+  "backgroundColor": "#fbfaf6",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_zmanim",
+      "iconColor": "#123a50"
+    }
+  }
+}

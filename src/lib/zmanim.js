@@ -39,7 +39,9 @@ export function computeZmanim(civil, loc, method = 'gra') {
   const shaah = valid(sunrise) && valid(sunset) ? (sunset - sunrise) / 12 : NaN;
 
   const chatzot = zm.chatzot();
-  const chatzotNight = zm.chatzotNight();
+  // Jatzot halaila que cierra Arvit: hebcal devuelve, para cada fecha, la medianoche del
+  // COMIENZO de esa fecha; la que sigue a esta noche es la de la fecha siguiente.
+  const chatzotNight = new Zmanim(gloc, addDays(civil, 1), false).chatzotNight();
   const minchaGedola = zm.minchaGedola();
   const minchaKetana = zm.minchaKetana();
   const plag = zm.plagHaMincha();
@@ -134,10 +136,10 @@ export function computeZmanim(civil, loc, method = 'gra') {
 
 /**
  * Determina la próxima tefilá (o la que está en curso) respecto de `now`.
- * Mira hoy y mañana para cubrir la noche.
+ * Mira ayer (Arvit sigue vigente después de medianoche, hasta jatzot halaila), hoy y mañana.
  */
 export function nextPrayer(todayCivil, loc, method, now = new Date()) {
-  for (const offset of [0, 1]) {
+  for (const offset of [-1, 0, 1]) {
     const day = computeZmanim(addDays(todayCivil, offset), loc, method);
     for (const p of day.prayers) {
       if (!valid(p.start)) continue;

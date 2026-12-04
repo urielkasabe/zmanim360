@@ -136,17 +136,28 @@ const icons = { sunrise: Sunrise, sun: Sun, moon: Moon };
 const loc = computed(() => settings.location);
 const fmt = (d) => fmtTime(d, loc.value.tz, settings.hour12);
 
-// Día mostrado, relativo a "hoy" en la zona horaria del lugar (depende de `now` para cambiar a medianoche).
-const civil = computed(() => {
+// Fecha de hoy en la zona horaria del lugar (depende de `now` para cambiar a medianoche).
+const realToday = computed(() => {
   void now.value;
-  return addDays(todayCivil(loc.value.tz), ui.dayOffset);
+  return todayCivil(loc.value.tz);
 });
+
+const next = computed(() => nextPrayer(realToday.value, loc.value, settings.method, now.value));
+
+// Después de medianoche y antes de jatzot halaila seguimos en la noche de ayer (Arvit en curso):
+// "Hoy" muestra esa noche, y pasa al día nuevo recién después de jatzot.
+const nightShift = computed(() =>
+  next.value && next.value.status === 'current' && next.value.dayOffset === -1 ? -1 : 0
+);
+
+// Día mostrado: "hoy" (o la noche en curso) más los días que se avanzó con las flechas.
+const civil = computed(() => addDays(realToday.value, nightShift.value + ui.dayOffset));
 const isToday = computed(() => ui.dayOffset === 0);
 
 const day = computed(() => computeZmanim(civil.value, loc.value, settings.method));
 
-const next = computed(() => nextPrayer(todayCivil(loc.value.tz), loc.value, settings.method, now.value));
-const isNextCard = (p) => isToday.value && next.value && next.value.key === p.key && next.value.dayOffset === 0;
+const isNextCard = (p) =>
+  isToday.value && next.value && next.value.key === p.key && next.value.dayOffset === nightShift.value;
 
 // La fecha hebrea cambia al anochecer (tzet) según el método configurado.
 const afterNightfall = computed(() => isToday.value && day.value.byKey.tzeit && now.value >= day.value.byKey.tzeit);

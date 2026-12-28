@@ -255,7 +255,7 @@ export default {
   location: {
     mine: 'Mi ubicación',
     denied: 'Permiso de ubicación denegado. Podés habilitarlo en los ajustes del teléfono o elegir una ciudad manualmente.',
-    deniedShort: 'Permiso de ubicación denegado. Podés elegir una ciudad manualmente.',
+    off: 'La ubicación del teléfono está apagada. Activala y probá de nuevo, o elegí tu ciudad en la lista.',
     failed: 'No se pudo obtener la ubicación. Verificá que el GPS esté activado.',
   },
 

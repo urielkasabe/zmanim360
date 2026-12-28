@@ -162,7 +162,7 @@ async function useGps() {
   error.value = '';
   loading.value = true;
   try {
-    const loc = await getGpsLocation();
+    const loc = await getGpsLocation({ ask: true });
     finish(loc, true);
   } catch (e) {
     error.value = e.message || t('location.failed');

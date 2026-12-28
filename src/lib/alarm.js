@@ -1,6 +1,6 @@
 // Recordatorios estilo alarma: canal de notificaciones de prioridad alta (Android) cuyo
 // sonido el usuario elige entre los tonos del teléfono.
-// La parte nativa está en android/app/src/main/java/com/zmanim/app/ZmanimAlarmPlugin.java.
+// La parte nativa está en android/app/src/main/java/com/zmanim360/app/ZmanimAlarmPlugin.java.
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { t } from '../i18n/index.js';

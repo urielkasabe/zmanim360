@@ -4,28 +4,31 @@ import { cityById, cityName, countryName, isInIsrael, nearestCity } from './citi
 import { loadWorldCities, nearestWorldCity, regionName, worldCityToLocation } from './worldCities.js';
 import { lang, t } from '../i18n/index.js';
 
+/** Texto que corresponde a cada error del plugin de ubicación (códigos OS-PLUG-GLOC-xxxx). */
+function gpsErrorKey(e) {
+  if (/-(0007|0009|0017)$/.test(e?.code)) return 'location.off'; // apagada, o no quiso activarla
+  if (/denied|permission/i.test(String(e?.message || e))) return 'location.denied';
+  return 'location.failed';
+}
+
 /**
  * Obtiene la ubicación actual por GPS. Los datos se procesan sólo en el dispositivo.
  * Lanza un Error con mensaje traducido si no se puede obtener.
+ *
+ * ask: true sólo cuando el usuario lo pidió con un toque. getCurrentPosition pide el permiso y,
+ * si el GPS está apagado, muestra el cartel de Android para activarlo. Sin `ask` (al abrir la
+ * app) se revisa antes, para no mostrar carteles que nadie pidió.
  */
-export async function getGpsLocation() {
-  if (Capacitor.isNativePlatform()) {
-    let perm = await Geolocation.checkPermissions();
-    if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
-      perm = await Geolocation.requestPermissions({ permissions: ['location', 'coarseLocation'] });
-      if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
-        throw new Error(t('location.denied'));
-      }
-    }
-  }
-
+export async function getGpsLocation({ ask = false } = {}) {
   let pos;
   try {
+    if (!ask && Capacitor.isNativePlatform()) {
+      const perm = await Geolocation.checkPermissions();
+      if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') throw new Error('permission');
+    }
     pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60 * 1000 });
   } catch (e) {
-    const msg = String(e?.message || e);
-    if (/denied|permission/i.test(msg)) throw new Error(t('location.deniedShort'));
-    throw new Error(t('location.failed'));
+    throw new Error(t(gpsErrorKey(e)));
   }
 
   const { latitude: lat, longitude: lng } = pos.coords;

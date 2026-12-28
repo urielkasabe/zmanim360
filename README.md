@@ -72,7 +72,7 @@ public/
 └── icons/                  Web icons
 
 android/                    Native Android project (Capacitor)
-└── app/src/main/java/com/zmanim/app/ZmanimAlarmPlugin.java   Custom alarm plugin
+└── app/src/main/java/com/zmanim360/app/ZmanimAlarmPlugin.java   Custom alarm plugin
 
 ios/                        Native iOS project (Capacitor; build on a Mac)
 
@@ -183,7 +183,6 @@ The app's own code: all rights reserved by the author (no open-source license ch
 **Done:** the app described above, tested on Android (POCO X3 Pro) and on iPhone through Safari.
 
 **Before publishing on Google Play:**
-- Change the app ID from `com.zmanim.app` to `com.zmanim360.app` (permanent after the first upload)
 - Release signing key + signed App Bundle
 - Public privacy-policy page, store listing and screenshots
 - Rabbinic review of the methods and direction rules; native-speaker review of English and Hebrew

@@ -100,5 +100,13 @@ export function cardinalName(deg) {
 
 /** Diferencia firmada más corta entre dos ángulos (-180..180). */
 export function angleDelta(target, current) {
-  return ((target - current + 540) % 360) - 180;
+  return norm360(target - current + 180) - 180;
+}
+
+/**
+ * Ángulo para dibujar, sin saltos: sigue sumando (361°, 362°…) al cruzar el norte en vez de
+ * volver a 0°, porque la animación recorre los números y si no daría la vuelta entera.
+ */
+export function continuousAngle(shown, next) {
+  return shown + angleDelta(next, shown);
 }

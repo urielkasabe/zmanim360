@@ -50,9 +50,9 @@
 
 <script setup>
 import { onMounted, reactive, watch } from 'vue';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
-import { StatusBar, Style } from '@capacitor/status-bar';
+import { StatusBar } from '@capacitor/status-bar';
 import { CalendarDays, Compass, Settings as SettingsIcon, Sun } from 'lucide-vue-next';
 
 import TopBar from './components/TopBar.vue';
@@ -93,7 +93,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b2131' : '#fbfaf6');
   if (Capacitor.isNativePlatform()) {
-    StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }).catch(() => {});
+    SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
     if (Capacitor.getPlatform() === 'android') {
       StatusBar.setBackgroundColor({ color: dark ? '#0b2131' : '#fbfaf6' }).catch(() => {});
     }

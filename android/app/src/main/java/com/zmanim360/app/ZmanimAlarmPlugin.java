@@ -1,4 +1,4 @@
-package com.zmanim.app;
+package com.zmanim360.app;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

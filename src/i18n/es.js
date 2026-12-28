@@ -233,6 +233,7 @@ export default {
     alarmTestBody: 'Así sonarán los recordatorios de tefilá y velas.',
     alarmChannel: 'Recordatorios de tefilá y velas',
     alarmChannelDesc: 'Alarmas antes de cada tefilá y del encendido de velas',
+    notifyRestNote: 'Los recordatorios no suenan en Shabat ni en Iom Tov: callan desde el encendido de velas hasta la Havdalá. Abrí la app al menos una vez por semana para seguir recibiéndolos.',
   },
 
   sheet: {
@@ -263,5 +264,6 @@ export default {
     prayerBody: '{p} comienza a las {t} · {place}',
     candlesTitle: 'Encendido de velas en {n} min',
     candlesBody: 'Velas a las {t} en {place}',
+    openApp: 'Abrí Zmanim 360 para seguir recibiendo recordatorios.',
   },
 };

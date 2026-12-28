@@ -1,15 +1,10 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { computeZmanim } from './zmanim.js';
-import { upcomingShabbat } from './calendar.js';
-import { addDays, fmtTime, todayCivil } from './time.js';
-import { placeName } from './location.js';
-import { t } from '../i18n/index.js';
+import { planReminders } from './reminders.js';
 import { alarmNotificationExtras, ensureAlarmChannel } from './alarm.js';
 
 // Rango de IDs propios para poder reemplazarlos sin tocar otras notificaciones.
 const ID_BASE = 7000;
 const ID_MAX = 7999;
-const DAYS_AHEAD = 7; // iOS permite hasta 64 notificaciones pendientes.
 
 export async function ensurePermission() {
   try {
@@ -44,54 +39,15 @@ export async function rescheduleNotifications(settings) {
   await ensureAlarmChannel(); // recordatorios con sonido y vibración de alarma (Android)
   if (!granted) return { scheduled: 0, denied: true };
 
-  const loc = settings.location;
-  const lead = Number(n.leadMins) * 60000;
-  const now = Date.now();
-  const list = [];
-  let id = ID_BASE;
-  const today = todayCivil(loc.tz);
-  const place = placeName(loc);
-
-  const push = (at, title, body) => {
-    if (!(at instanceof Date) || isNaN(at) || at.getTime() <= now + 30000) return;
-    list.push({
-      id: id++,
-      title,
-      body,
-      largeIcon: 'ic_notification_large',
-      schedule: { at, allowWhileIdle: true },
-      ...alarmNotificationExtras(),
-    });
-  };
-
-  for (let i = 0; i < DAYS_AHEAD; i++) {
-    const day = computeZmanim(addDays(today, i), loc, settings.method);
-    for (const p of day.prayers) {
-      if (!n[p.key] || !p.start) continue;
-      const when = fmtTime(p.start, loc.tz, settings.hour12);
-      push(
-        new Date(p.start.getTime() - lead),
-        t('notify.prayerTitle', { p: p.name, n: n.leadMins }),
-        t('notify.prayerBody', { p: p.name, t: when, place })
-      );
-    }
-  }
-
-  if (n.candles) {
-    const seen = new Set();
-    for (const offset of [0, 7]) {
-      const sh = upcomingShabbat(addDays(today, offset), loc, settings);
-      if (sh.candles && !seen.has(sh.candles.getTime())) {
-        seen.add(sh.candles.getTime());
-        const when = fmtTime(sh.candles, loc.tz, settings.hour12);
-        push(
-          new Date(sh.candles.getTime() - lead),
-          t('notify.candlesTitle', { n: n.leadMins }),
-          `${sh.parsha ? sh.parsha + ' · ' : ''}${t('notify.candlesBody', { t: when, place })}`
-        );
-      }
-    }
-  }
+  const list = planReminders(settings).map((r, i) => ({
+    id: ID_BASE + i,
+    title: r.title,
+    body: r.body,
+    largeBody: r.body, // texto completo al expandir (Android)
+    largeIcon: 'ic_notification_large',
+    schedule: { at: r.at, allowWhileIdle: true },
+    ...alarmNotificationExtras(),
+  }));
 
   if (list.length) {
     try {

@@ -76,7 +76,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { Capacitor } from '@capacitor/core';
 import { AlertTriangle, Check, Navigation, RotateCcw, RotateCw } from 'lucide-vue-next';
 import { settings } from '../lib/settings.js';
-import { angleDelta, cardinalName, declination, directionInfo, prayerDirection } from '../lib/mizraj.js';
+import { angleDelta, cardinalName, continuousAngle, declination, directionInfo, prayerDirection } from '../lib/mizraj.js';
 import { placeName } from '../lib/location.js';
 import { intlLocale, t, tHtml, tv } from '../i18n/index.js';
 
@@ -117,7 +117,8 @@ let listening = null;
 let noDataTimer = null;
 let lastUpdate = 0;
 
-const dialHeading = computed(() => heading.value ?? 0);
+const dialHeading = ref(0); // ángulo dibujado, continuo al cruzar el norte
+watch(heading, (h) => (dialHeading.value = continuousAngle(dialHeading.value, h ?? 0)));
 const delta = computed(() => (heading.value === null ? 0 : angleDelta(bearing.value, heading.value)));
 const isAligned = computed(() => heading.value !== null && Math.abs(delta.value) <= 5);
 

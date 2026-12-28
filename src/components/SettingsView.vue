@@ -139,6 +139,7 @@
         </button>
       </template>
     </div>
+    <p class="z-group-note">{{ t('settings.notifyRestNote') }}</p>
 
     <!-- Interfaz -->
     <h2 class="z-group-title">{{ t('settings.display') }}</h2>

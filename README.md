@@ -57,7 +57,8 @@ src/
 │   ├── location.js         GPS and place names
 │   ├── cities.js           41 featured cities (with es/en/he names)
 │   ├── worldCities.js      Worldwide city list (loaded on demand)
-│   ├── notifications.js    Local reminders (next 7 days)
+│   ├── reminders.js        Decides which reminders apply (quiet on Shabbat/Yom Tov)
+│   ├── notifications.js    Schedules them on the phone (prayers 7 days, candles 14)
 │   ├── alarm.js            Alarm-style reminder channel (Android)
 │   ├── settings.js         Saved preferences + first-launch language detection
 │   └── state.js            Shared UI state (tab, clock, toast)
@@ -92,6 +93,12 @@ Requirements: [Node.js](https://nodejs.org) 20+ (developed with 22).
 ```bash
 npm install
 npm run dev          # http://localhost:5173
+```
+
+### Automatic tests
+
+```bash
+npm test             # zmanim, reminders, direction of prayer, languages
 ```
 
 ### Test on a phone over Wi-Fi (HTTPS, needed for GPS and compass)
@@ -180,4 +187,4 @@ The app's own code: all rights reserved by the author (private repository; no op
 - Public privacy-policy page, store listing and screenshots
 - Rabbinic review of the methods and direction rules; native-speaker review of English and Hebrew
 
-**Later:** automated tests, fast/holiday reminders, Daf Yomi, iOS native build, community features (backend), more languages.
+**Later:** fast-day reminders, Daf Yomi, iOS native build, community features (backend), more languages.

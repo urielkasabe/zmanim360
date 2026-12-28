@@ -250,7 +250,7 @@ export default {
   location: {
     mine: 'My location',
     denied: 'Location permission denied. You can enable it in the phone settings or choose a city manually.',
-    deniedShort: 'Location permission denied. You can choose a city manually.',
+    off: 'Your phone\'s location is off. Turn it on and try again, or choose your city from the list.',
     failed: 'Could not get your location. Check that GPS is on.',
   },
 

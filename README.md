@@ -36,7 +36,7 @@ Everything is calculated **on the phone**: the app works offline, needs no serve
 ## Tech stack
 
 - [Vue 3](https://vuejs.org) + [Vite](https://vitejs.dev) — the app's interface
-- [Capacitor 7](https://capacitorjs.com) — packages the web app as native Android and iOS apps
+- [Capacitor 8](https://capacitorjs.com) — packages the web app as native Android and iOS apps
 - [@hebcal/core](https://github.com/hebcal/hebcal-es6) — zmanim, Hebrew calendar, holidays, parashá
 - [magvar](https://github.com/dpyeates/magvar) — magnetic declination (WMM 2025)
 - Capacitor plugins: geolocation, local notifications, preferences, status bar, app
@@ -113,7 +113,7 @@ Open the printed address on the phone (same Wi-Fi) and accept the self-signed ce
 
 ### Android
 
-Requirements: Android Studio (includes the JDK and Android SDK).
+Requirements: Android Studio 2025.2.1 or newer (includes the JDK and Android SDK) and Node 22+. The app targets Android 16 (API 36) and runs on Android 7 or newer.
 
 ```bash
 npm run build
@@ -184,7 +184,6 @@ The app's own code: all rights reserved by the author (no open-source license ch
 
 **Before publishing on Google Play:**
 - Change the app ID from `com.zmanim.app` to `com.zmanim360.app` (permanent after the first upload)
-- Target Android 16 (API 36), required by Google Play
 - Release signing key + signed App Bundle
 - Public privacy-policy page, store listing and screenshots
 - Rabbinic review of the methods and direction rules; native-speaker review of English and Hebrew

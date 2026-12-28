@@ -3,13 +3,14 @@
   "appName": "Zmanim 360",
   "webDir": "dist",
   "backgroundColor": "#fbfaf6",
-  "android": {
-    "adjustMarginsForEdgeToEdge": "auto"
-  },
   "ios": {
     "contentInset": "never"
   },
   "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    },
     "LocalNotifications": {
       "smallIcon": "ic_stat_zmanim",
       "iconColor": "#123a50"

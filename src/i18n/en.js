@@ -229,6 +229,7 @@ export default {
     alarmTestBody: 'This is how prayer and candle reminders will sound.',
     alarmChannel: 'Prayer and candle reminders',
     alarmChannelDesc: 'Alarms before each prayer and candle lighting',
+    notifyRestNote: 'Reminders stay silent on Shabbat and Yom Tov, from candle lighting until Havdalah. Open the app at least once a week to keep receiving them.',
   },
 
   sheet: {
@@ -258,5 +259,6 @@ export default {
     prayerBody: '{p} starts at {t} · {place}',
     candlesTitle: 'Candle lighting in {n} min',
     candlesBody: 'Candles at {t} in {place}',
+    openApp: 'Open Zmanim 360 to keep receiving reminders.',
   },
 };

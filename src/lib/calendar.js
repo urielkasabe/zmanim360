@@ -1,5 +1,6 @@
-import { HDate, HebrewCalendar, Locale, flags, gematriya } from '@hebcal/core';
+import { HDate, HebrewCalendar, Locale, Zmanim, flags, gematriya, getHolidaysOnDate } from '@hebcal/core';
 import { makeHebcalLocation } from './zmanim.js';
+import { addDays } from './time.js';
 import { lang, t } from '../i18n/index.js';
 
 const HE = 'he-x-NoNikud';
@@ -253,6 +254,45 @@ export function upcomingShabbat(fromCivil, loc, settings) {
     return upcomingShabbat(fri, loc, settings);
   }
   return { candles, havdalah, parsha };
+}
+
+const isDate = (d) => d instanceof Date && !isNaN(d);
+
+/**
+ * Períodos de Shabat y Iom Tov que tocan las fechas pedidas: [{ start, end, title }].
+ * Van del encendido de velas a la Havdalá; los días sagrados seguidos forman uno solo.
+ * Se arman a partir de los DÍAS (no de los horarios), así también funcionan en el norte,
+ * donde en verano no llega a oscurecer 8,5° y el calendario no da hora de Havdalá.
+ */
+export function restWindows(from, to, loc, settings) {
+  const byDay = eventsBetween(addDays(from, -4), addDays(to, 4), loc, settings);
+  const gloc = makeHebcalLocation(loc);
+  const timeOf = (civil, desc) => eventsOn(byDay, civil).find((e) => e.desc === desc)?.time;
+  const holidayOf = (civil) => (getHolidaysOnDate(new HDate(civil), !!loc.il) || []).find((e) => e.getFlags() & flags.CHAG);
+  const isHoly = (civil) => civil.getDay() === 6 || !!holidayOf(civil);
+  const shifted = (d, mins) => (isDate(d) ? new Date(d.getTime() + mins * 60000) : null);
+
+  const out = [];
+  for (let d = addDays(from, -4); d <= to; d = addDays(d, 1)) {
+    if (!isHoly(d)) continue;
+    const eve = addDays(d, -1);
+    const first = d;
+    while (isHoly(addDays(d, 1))) d = addDays(d, 1);
+
+    const eveZm = new Zmanim(gloc, eve, false);
+    const lastZm = new Zmanim(gloc, d, false);
+    const start =
+      timeOf(eve, 'Candle lighting') ||
+      shifted(eveZm.sunset(), -candleMinsFor(loc, settings.candleMins)) ||
+      eveZm.chatzot();
+    const end = timeOf(d, 'Havdalah') || shifted(lastZm.sunset(), 72) || shifted(lastZm.chatzot(), 12 * 60);
+
+    const holiday = holidayOf(first);
+    const parsha = eventsOn(byDay, first).find((e) => e.category === 'parsha');
+    const title = holiday ? groupTitle(toItem(holiday)) : parsha ? parsha.title : '';
+    if (end >= from) out.push({ start, end, title });
+  }
+  return out;
 }
 
 /** Nombre de un grupo de días (Janucá, Pésaj…) sin "día 3", "1 vela", etc. */

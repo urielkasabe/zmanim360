@@ -5,6 +5,8 @@ A Jewish daily-life app for Android and iPhone: halachic prayer times (zmanim), 
 
 Everything is calculated **on the phone**: the app works offline, needs no server, and the user's location never leaves the device.
 
+![Today, Calendar and Mizrach screens, and the Today screen in Hebrew with the dark theme](docs/screenshots.png)
+
 > ⚠️ The halachic calculation profiles and the direction-of-prayer rules must be reviewed by a rabbinic advisor before public release.
 
 ---
@@ -172,7 +174,7 @@ After changing anything, run `npm run build && npx cap sync` before building the
 | Logo font [David Libre](https://fonts.google.com/specimen/David+Libre) | SIL Open Font License 1.1 | License in `assets/brand/OFL-DavidLibre.txt`. |
 | [Lucide](https://lucide.dev) icons | ISC | |
 
-The app's own code: all rights reserved by the author (private repository; no open-source license chosen yet).
+The app's own code: all rights reserved by the author (no open-source license chosen yet).
 
 ---
 
